@@ -32,3 +32,13 @@ vim.keymap.set("n", "]w", diagnostic_jump(1, severity.WARN), {
 vim.keymap.set("n", "[w", diagnostic_jump(-1, severity.WARN), {
 	desc = "Previous Warning",
 })
+
+-- `gc` is both the comment operator and the start of `gcc`/`gco`/`gcO`, so nvim waits `timeoutlen` after `gc`.
+-- Past that it runs `gc` as an operator (O-PENDING), where `c` is no motion and cancels it.
+-- Let that `c` finish the line comment, so `gcc` works however long the pause.
+vim.keymap.set("o", "c", function()
+	if vim.v.operator == "g@" and vim.o.operatorfunc == "v:lua.require'vim._comment'.operator" then
+		return "_"
+	end
+	return "c"
+end, { expr = true, desc = "Comment line (gcc after timeout)" })
