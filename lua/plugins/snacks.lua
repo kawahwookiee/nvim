@@ -81,20 +81,14 @@ return {
 					},
 				},
 				auto_close = true,
-				layout = function(source)
-					if source == "explorer" then
-						---@type snacks.picker.layout.Config
-						return {
-							layout = { resize = true },
-						}
-					end
+				layout = function()
 					return default_layout
 				end,
 				sources = {
 					---@type snacks.picker.Config
 					explorer = {
 						auto_close = true,
-						layout = { preview = "main", hidden = { "input" }, auto_hide = { "input" } },
+						layout = { preset = "default", preview = true, hidden = { "input" }, auto_hide = { "input" } },
 					},
 				},
 			},

@@ -1,6 +1,7 @@
 -- Snacks.toggle.zen():map("<C-z>")
 vim.api.nvim_command("set mouse=")
 vim.g.lazyvim_picker = "snacks"
+vim.g.lazyvim_explorer = "snacks"
 vim.g.python3_host_prog = "$HOME/.venvs/neovim/bin/python3"
 vim.keymap.set("n", "q", "<nop>", { silent = true })
 
